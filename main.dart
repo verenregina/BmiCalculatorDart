@@ -4,7 +4,11 @@ void main() {
 
   if (tinggiCm <= 0 || beratKg <= 0) {
     print("Input tidak valid!");
-  } else {
-    print("Input valid: Tinggi $tinggiCm cm, Berat $beratKg kg");
+    return;
   }
+
+  double tinggiM = tinggiCm / 100;
+  double bmi = beratKg / (tinggiM * tinggiM);
+
+  print("Tinggi: $tinggiCm cm, Berat: $beratKg kg, BMI: ${bmi.toStringAsFixed(2)}");
 }
